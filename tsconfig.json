@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",              // 相对项目根作为基准
+    "paths": {
+      "@/*": ["src/*"]           // 让 import '@/x' 指向 src/x
+    }
+  },
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
+
