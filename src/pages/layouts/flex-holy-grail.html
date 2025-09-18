@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>圣杯布局 · Flex</title>
+  <link rel="stylesheet" href="../base.css" />
+  <style>
+    .hg {
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .center { flex: 1 1 auto; min-width: 0; border: var(--border); padding: 12px; border-radius: var(--radius); }
+    .left   { flex: 0 0 220px; border: var(--border); padding: 12px; border-radius: var(--radius); }
+    .right  { flex: 0 0 220px; border: var(--border); padding: 12px; border-radius: var(--radius); }
+
+    @media (max-width: 1000px) {
+      .right { display: none; }          /* 窄屏隐藏右栏（示例策略） */
+    }
+    @media (max-width: 700px) {
+      .hg { flex-direction: column; }
+      .left, .right { display: block; flex: none; }
+    }
+  </style>
+</head>
+<body class="container">
+  <header><h1>圣杯布局 · Flex</h1></header>
+  <main class="hg">
+    <article class="center"><h2>中栏（主内容）</h2><p>中栏优先渲染。</p></article>
+    <aside class="left"><h2>左栏</h2><p>导航/目录。</p></aside>
+    <aside class="right"><h2>右栏</h2><p>推荐/广告。</p></aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自适应卡片 · Grid</title>
+  <link rel="stylesheet" href="../base.css" />
+  <style>
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      /* auto-fit 会把多余的轨道折叠掉；minmax 下限是卡片最小宽，上限 1fr 均分 */
+    }
+    .card {
+      border: var(--border); padding: 12px; border-radius: var(--radius);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .cover { aspect-ratio: 16 / 9; background: #eef2ff; border-radius: 8px; }
+    .meta  { color: #6b7280; font-size: 14px; }
+  </style>
+</head>
+<body class="container">
+  <header><h1>自适应卡片栅格 · Grid</h1></header>
+  <main class="grid">
+    <!-- 复制多几张观察列数变化 -->
+    <article class="card">
+      <div class="cover"></div>
+      <h3>项目 A</h3>
+      <p class="meta">React + TS</p>
+      <a href="#">查看</a>
+    </article>
+    <article class="card"><div class="cover"></div><h3>项目 B</h3><p class="meta">性能优化</p><a href="#">查看</a></article>
+    <article class="card"><div class="cover"></div><h3>项目 C</h3><p class="meta">PWA</p><a href="#">查看</a></article>
+    <article class="card"><div class="cover"></div><h3>项目 D</h3><p class="meta">图表</p><a href="#">查看</a></article>
+    <article class="card"><div class="cover"></div><h3>项目 E</h3><p class="meta">CI/CD</p><a href="#">查看</a></article>
+  </main>
+</body>
+</html>

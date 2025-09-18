@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>两栏布局 · Flex</title>
+  <link rel="stylesheet" href="../base.css" />
+  <style>
+    .layout {
+      display: flex;
+      gap: 16px;                         /* 列间距 */
+      align-items: stretch;              /* 等高列（跟随最高列） */
+    }
+    .main {
+      flex: 1 1 0;                       /* 占满剩余空间，允许缩放 */
+      min-width: 0;                      /* 防止内容撑破（很关键） */
+      border: var(--border); padding: 12px; border-radius: var(--radius);
+    }
+    .aside {
+      flex: 0 0 280px;                   /* 侧栏定宽，不伸缩 */
+      border: var(--border); padding: 12px; border-radius: var(--radius);
+    }
+
+    /* 响应式：小屏下改为上下堆叠 */
+    @media (max-width: 800px) {
+      .layout { flex-direction: column; }
+      .aside { order: -1; }              /* 可选：侧栏移到前面 */
+    }
+  </style>
+</head>
+<body class="container">
+  <header><h1>两栏布局 · Flex</h1></header>
+  <main class="layout">
+    <article class="main">
+      <h2>主内容</h2>
+      <p>这里放文章或列表。为了测试等高和换行，随便写点长文……</p>
+    </article>
+    <aside class="aside">
+      <h2>侧栏</h2>
+      <ul>
+        <li>目录</li><li>标签</li><li>广告位</li>
+      </ul>
+    </aside>
+  </main>
+</body>
+</html>
