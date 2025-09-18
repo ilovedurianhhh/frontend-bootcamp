@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用语义化 HTML 打好前端地基</title>
+  <meta name="description" content="为什么语义化 HTML 对 SEO 与可访问性重要" />
+  <link rel="stylesheet" href="./base.css" />
+</head>
+<body>
+  <header class="container">
+    <nav aria-label="主导航">
+      <a href="/pages/Portfolio.html">返回作品集</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <article aria-labelledby="post-title">
+      <header>
+        <h1 id="post-title">用语义化 HTML 打好前端地基</h1>
+        <p>
+          <time datetime="2025-09-18">2025/09/18</time> ·
+          作者：<address style="display:inline">Qi Zhu</address>
+        </p>
+      </header>
+
+      <section aria-labelledby="intro">
+        <h2 id="intro">引子</h2>
+        <p>语义标签帮助搜索引擎与读屏器理解你的内容结构。</p>
+      </section>
+
+      <section aria-labelledby="benefits">
+        <h2 id="benefits">有什么好处</h2>
+        <ul>
+          <li>可访问性更好（键盘导航、读屏器）</li>
+          <li>SEO 友好（标题层级、结构清晰）</li>
+          <li>团队协作一致，样式更可控</li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>标签：<a href="#">HTML</a> · <a href="#">可访问性</a></p>
+      </footer>
+    </article>
+
+    <section aria-labelledby="related">
+      <h2 id="related">相关文章</h2>
+      <ul>
+        <li><a href="#">Flex 和 Grid 的选择</a></li>
+        <li><a href="#">盒模型与尺寸计算</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="container">
+    <small>© 2025 Qi Zhu</small>
+  </footer>
+</body>
+</html>
