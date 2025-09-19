@@ -1,0 +1,41 @@
+@import url("../base.css");
+
+/* 0) 低特异度的“底色”——用 :where() 归零特异度，便于后续覆盖 */
+:where(.nav a) { color:#374151; text-decoration:none; padding:4px 8px; border-radius:6px; }
+:where(.nav li > ul) { margin-left:1rem; }
+
+/* 1) 后代 vs. 子代（>） */
+.nav ul > li > a[data-level="primary"] { font-weight:600; }
+.nav li ul a[data-level="secondary"] { font-size:0.95rem; opacity:.85; }
+
+/* 2) 状态伪类 */
+.nav a:hover { background:#eef2ff; }
+.nav a[aria-current="page"] { background:#e0e7ff; }
+
+/* 3) 兄弟选择器：相邻 + 通用 */
+.cards { list-style:none; display:flex; gap:16px; padding:0; }
+.card { border:var(--border); border-radius:10px; padding:12px; min-width:180px; position:relative; }
+.card + .card { /* 相邻兄弟，从第二张开始 */
+  box-shadow:0 0 0 2px #f3f4f6 inset;
+}
+.card.featured ~ .card { /* 通用兄弟：featured 后面的所有卡片 */
+  border-style:dashed;
+}
+
+/* 4) 伪元素：角标 */
+.card.featured::before {
+  content:"FEATURED";
+  position:absolute; top:8px; right:8px;
+  font-size:12px; background:#fef3c7; border:1px solid #fde68a; padding:2px 6px; border-radius:6px;
+}
+
+/* 5) 属性选择器：表单态 */
+.form input[required] { outline:2px solid transparent; }
+.form input[required]:focus { outline-color:#a5b4fc; }
+.form input[type="password"][minlength="6"] { border:1px solid #e5e7eb; }
+.form input[type="checkbox"]:checked { accent-color:#6366f1; }
+
+/* 6) :is() 合并多个复杂分支，避免重复 */
+:is(.nav a, .form button):focus {
+  outline:2px solid #6366f1; outline-offset:2px;
+}

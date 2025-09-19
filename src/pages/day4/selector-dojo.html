@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Selector Dojo</title>
+  <link rel="stylesheet" href="./selector-dojo.css" />
+</head>
+<body class="container">
+  <header><h1>Selector Dojo（选择器道场）</h1></header>
+
+  <main>
+    <section>
+      <h2>导航（后代/子代）</h2>
+      <nav class="nav">
+        <ul>
+          <li><a href="#" data-level="primary">首页</a></li>
+          <li><a href="#" data-level="primary">项目</a>
+            <ul>
+              <li><a href="#" data-level="secondary">项目A</a></li>
+              <li><a href="#" data-level="secondary">项目B</a></li>
+            </ul>
+          </li>
+          <li><a href="#" data-level="primary" aria-current="page">联系</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section>
+      <h2>卡片（兄弟/伪类/伪元素）</h2>
+      <ul class="cards">
+        <li class="card"><h3>卡片1</h3><p>文本</p></li>
+        <li class="card featured"><h3>卡片2</h3><p>文本</p></li>
+        <li class="card"><h3>卡片3</h3><p>文本</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>表单（属性选择器）</h2>
+      <form class="form">
+        <label>
+          邮箱
+          <input type="email" required placeholder="you@example.com" />
+        </label>
+        <label>
+          密码
+          <input type="password" minlength="6" />
+        </label>
+        <label>
+          订阅
+          <input type="checkbox" checked />
+        </label>
+        <button type="submit">提交</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

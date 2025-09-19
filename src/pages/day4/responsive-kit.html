@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Kit</title>
+  <link rel="stylesheet" href="./responsive-kit.css" />
+</head>
+<body class="container">
+  <header><h1>Responsive Kit（响应式组件库）</h1></header>
+
+  <main>
+    <section>
+      <h2>流式排版（clamp + vw）</h2>
+      <p class="fluid">这段文字会随窗口宽度流式变化，但不会过小或过大。</p>
+    </section>
+
+    <section>
+      <h2>价格卡片（断点 + 网格）</h2>
+      <ul class="pricing">
+        <li class="price">
+          <h3>Basic</h3>
+          <p class="num">¥0</p>
+          <button>开始</button>
+        </li>
+        <li class="price highlight">
+          <h3>Pro</h3>
+          <p class="num">¥29</p>
+          <button>购买</button>
+        </li>
+        <li class="price">
+          <h3>Team</h3>
+          <p class="num">¥99</p>
+          <button>联系我们</button>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+@import url("../base.css");
+
+/* 1) 流式字体：最小16px，目标 2.2vw，最大 22px */
+.fluid {
+  font-size: clamp(16px, 2.2vw, 22px);
+  max-width: 60ch;
+}
+
+/* 2) 价格卡片：Grid 自适应列数 */
+.pricing {
+  list-style:none; padding:0; margin:0;
+  display:grid; gap:16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.price {
+  border:var(--border); border-radius:12px; padding:16px; text-align:center;
+  display:flex; flex-direction:column; gap:10px;
+}
+.price .num { font-size: clamp(24px, 4vw, 36px); font-weight:700; }
+.price.highlight { box-shadow:0 0 0 2px #c7d2fe inset; background:#eef2ff; }
+
+/* 3) 媒体查询：适配更宽屏增加容器宽度 */
+@media (min-width: 1200px) {
+  :root { --container: 1100px; }
+}
+
+/* 4) 字体与间距使用 rem（根节点为参照），配合用户缩放更友好 */
+html { font-size: 16px; }       /* 可按需在不同断点提升到 17/18px */
+:root { --gap: 1rem; }
+
+/* 容器：卡片组作为查询上下文 */
+.pricing { container-type: inline-size; }
+
+/* 当卡片容器自身宽度达到阈值时改变卡片布局（而非依赖整个视口） */
+@container (min-width: 700px) {
+  .price { align-items:center; }
+  .price .num { font-size: clamp(28px, 3vw, 40px); }
+}
+@media (prefers-color-scheme: dark) {
+  body { color:#e5e7eb; background:#0b0f19; }
+  .price { border-color:#1f2937; background:#111827; }
+  .price.highlight { box-shadow:0 0 0 2px #4338ca inset; background:#111827; }
+}
