@@ -1,0 +1,18 @@
+@import url("../pages/base.css");
+
+.hero { padding: 60px 0; text-align: center; }
+.hero h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 8px; }
+.hero p  { color:#6b7280; margin: 0 0 16px; }
+.cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.btn { padding:10px 16px; border-radius:10px; border:1px solid #e5e7eb; text-decoration:none; }
+.btn.primary { background:#111827; color:#fff; border-color:#111827; }
+
+.grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.card { border:var(--border); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+.card .meta { color:#6b7280; font-size:14px; }
+
+.topbar { display:flex; justify-content:space-between; align-items:center; padding:12px 0; }
+.menu { list-style:none; display:flex; gap:12px; margin:0; padding:0; }
+.menu a { text-decoration:none; color:#1f2937; }
+
+footer { padding:16px 0; text-align:center; color:#6b7280; }

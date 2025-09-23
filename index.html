@@ -1,21 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React + TS</title>
+    <link rel="icon" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qi Zhu · 前端作品集</title>
+
+    <!-- 基础 SEO -->
+    <meta name="description" content="Qi Zhu 的前端作品集：React/TypeScript，中后台与性能优化实践。">
+    <meta property="og:title" content="Qi Zhu · 前端作品集">
+    <meta property="og:description" content="React/TS · 中后台 · 性能优化 · PWA">
+    <meta name="theme-color" content="#111827" />
+
+    <!-- 关键图像预加载（仅 1 张，用 webp，≤150KB） -->
+    <link rel="preload" as="image" href="/assets/hero.webp" imagesrcset="/assets/hero.webp 1x" imagesizes="100vw" />
   </head>
   <body>
     <div id="root"></div>
+    <!-- Vite 会自动注入 modulepreload，这里不需要额外处理 -->
     <script type="module" src="/src/main.tsx"></script>
-    <nav style="padding:12px">
-  <a href="/src/pages/day4/selector-dojo.html">Selector Dojo</a> |
-  <a href="/src/pages/day4/responsive-kit.html">Responsive Kit</a> |
-  <a href="/src/pages/layouts/flex-two-column.html">两栏</a> |
-  <a href="/src/pages/layouts/flex-holy-grail.html">圣杯</a> |
-  <a href="/src/pages/layouts/grid-cards.html">卡片栅格</a>
-</nav>
-
   </body>
 </html>
