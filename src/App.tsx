@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import "./portfolio/portfolio.css";
+import ApiList from "./features/apis/ApiList";
 
 // 非首屏的「关于我」用懒加载（代码分割）
 const About = React.lazy(() => import("./portfolio/sections/About"));
@@ -73,7 +74,11 @@ export default function App() {
           <a href="mailto:qzhu0033@student.monash.edu">qzhu0033@student.monash.edu</a> ·{" "}
           <a href="https://github.com/你的GitHub" rel="me">GitHub</a>
         </address>
+
+        <ApiList />
       </section>
+
+
 
       <footer>
         <small>© {new Date().getFullYear()} Qi Zhu</small>
